@@ -1,0 +1,127 @@
+import React, { Component } from 'react';
+import axios from 'axios';
+import { API_URL, MESES, PERIODO, NADM1ESTILOS } from '../../Constantes';
+import Autocomplete from  'react-autocomplete';
+import { renderDataEmpresa } from '../../DataAutocomplete';
+
+    export default class FiltroAdministradorGuardarHTML extends React.Component {
+    
+        constructor() {
+            super();
+            this.state = {
+                anios: []
+                , meses: []
+                , periodo: []
+                , Empresa: []
+                , option: 'GuardarHTML'  
+                , DataValue:''
+                , dRazonSocial:''
+                , dPalabraExacta:''
+            }
+        }
+    
+        componentDidMount() {
+            const url = `${API_URL}Comunes?TIPOCONSULTA=EjecutarCargaAnios`;
+            axios.get(url).then(res => res.data)
+                .then((data) => {
+                    this.setState({
+                        anios: data.vResult
+                    });
+                }).catch(error => {
+                    alert('Error de comunicación con el Backend');
+                });
+
+
+            this.setState({
+                meses: MESES,
+                periodo: PERIODO
+            });
+        }
+
+        fnCambiarOpcion = (e) => {  
+            this.setState({  
+                option: e.target.value 
+            })  
+            this.setState({DataValue: ""});
+
+            if(e.target.value == "Activo")
+            {
+                window.location.href = '/detUsuariosActivos';
+            }
+
+            if(e.target.value == "SolPendiente")
+            {
+                this.setState({place: "Ingrese Pais"});
+                window.location.href = '/detUsuariosSolicitudPendiente';
+            }
+
+            if(e.target.value == "Bloqueado")
+            {
+                window.location.href = '/detUsuariosBloqueados';
+            }
+            
+        }  
+                    
+        render() {
+    
+            return (
+    
+                <React.Fragment>
+
+                    <div className="row">
+                        <div className="col-sm-12">
+                            <div className="form-group mt-2">
+                                <div className="form-row">
+                                    <div className="custom-control custom-radio col-form-label">
+                                        <input type="radio" id="FAD_RadioActivo" value="Activo" checked={this.state.option == "Activo"} onChange={this.fnCambiarOpcion} />&nbsp;&nbsp;<a style={NADM1ESTILOS} >Ver Usuarios Activos</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <input type="radio" id="FAD_RadioSolPendiente" value="SolPendiente" checked={this.state.option == "SolPendiente"} onChange={this.fnCambiarOpcion} />&nbsp;&nbsp;<a style={NADM1ESTILOS} >Ver Solicitudes Pendientes</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <input type="radio" id="FAD_RadioBloqueado" value="Bloqueado" checked={this.state.option == "Bloqueado"} onChange={this.fnCambiarOpcion} />&nbsp;&nbsp;<a style={NADM1ESTILOS} >Ver Usuarios Bloquedos</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+                                        <input type="radio" id="FAD_RadioGuardarHTML" value="GuardarHTML" checked={this.state.option == "GuardarHTML"} onChange={this.fnCambiarOpcion} />&nbsp;&nbsp;<a style={NADM1ESTILOS} >Guardar Codigo HTML</a> 
+                                        <input type="hidden" defaultValue="" id="FAD_Radio" />  
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="row">
+                        <div className="col-sm-12">
+                            <div className="form-group mt-2">
+
+                            <div className="form-row">
+                                <label className="col-sm-3 col-form-label"><span className="label-red">Nombre del Reporte :</span></label>
+                                <div className="col-sm-4">
+                                    <input name="FAD_URL" className="form-control"  id="FAD_URL" placeholder="" />
+                                </div>
+                            </div>
+
+
+                            <div className="form-row">                                 
+                                    <label className="col-sm-3 col-form-label"><span className="label-red">Seleccionar Opción :</span></label>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <select id="FAD_TIPO" className="custom-select">
+                                                {/* <option value="" defaultValue>Sexo</option> */}
+                                                <option value="BASE_DATOS">Suscripción Base de Datos</option>
+                                                <option value="INTELIGENCIA_NEGOCIOS">Inteligencia de Negocios</option>
+                                            </select>
+                                        </div>
+								    </div>
+                            </div>
+
+                                <div className="form-row">
+                                    <label className="col-sm-3 col-form-label"><span className="label-red">Ingresar Codigo HTML :</span></label>
+                                    <div className="col-sm-4">
+                                        <textarea  id="FAD_CodigoHTML" placeholder="Ingrese html" name="FAD_CodigoHTML"   value={this.state.textAreaValue} onChange={this.handleChange} rows={20} cols={80} />                                                                                  
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </React.Fragment>
+            )
+        }
+    }

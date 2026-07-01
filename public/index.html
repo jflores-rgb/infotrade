@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="es-pe">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="PROMPERÚ - Infotrade - información disponible sobre la industria del COMERCIO EXTERIOR"/>
+    <link href="js/bootstrap-4.3.1/css/bootstrap.min.css" rel="stylesheet"> 
+    <link href="font/fontawesome-free-5.11.2-web/css/all.min.css" rel="stylesheet">
+    <link href="font/icomoon/style.css" rel="stylesheet">
+    <link href="js/plugins/overlayScrollbars/css/OverlayScrollbars.min.css" rel="stylesheet">
+    <link href="img/favicon.png" id="favicon" rel="shortcut icon" type="image/png"/>
+    <link href="img/favicon.png" rel="apple-touch-icon" type="image/png"/>
+<title>Infotrade</title>
+    <link href="css/main222.css" rel="stylesheet">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <input type="hidden" id="hdfFooterSession" />
+  </body>
+  <script src="js/jquery.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+  <script src="js/scrolling.js" rel="stylesheet"></script>
+  <script src="css/adminlte/js/adminlte.js" defer></script>
+  <script src="js/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script> 
+  <script src="js/sticky.js" rel="stylesheet"></script>
+  <script>
+    $(document).on('ready', function() {
+      $( "#menu-nav" ).click(function() {
+        $(".nav-sidebar li").removeClass("menu-open");
+        $(".nav-treeview").css("display", "none");
+      });
+
+      $(".btn-cookies" ).click(function() {;
+        $(".cookies").hide();
+      });
+
+      if ($("body").hasClass("sidebar-collapse")) {
+        $("aside").mouseover(function() {
+        });
+      }
+
+      $( "aside" ).hover(
+        function() {
+        }, function() {
+          $(".nav-sidebar li").removeClass("menu-open");
+          $(".nav-treeview").css("display", "none");
+        }
+      );
+
+      $(".sub-sub-menu" ).mouseenter(function() {
+        $(".sub-menu").addClass("activo");
+        $(".sub-sub-menu").parent().addClass("activo");
+      });
+
+      $(".sub-sub-menu" ).mouseleave(function() {
+        $(".sub-menu").removeClass("activo");
+        $(".sub-sub-menu").parent().removeClass("activo");
+      });
+    });
+
+    (function() {
+      var v = document.getElementsByClassName("reproductor");
+
+      for (var n = 0; n < v.length; n++) {
+        var p = document.createElement("div");
+        p.innerHTML = labnolThumb(v[n].dataset.id);
+        p.onclick = labnolIframe;
+        v[n].appendChild(p);
+      }
+    })();
+
+    function labnolThumb(id) {
+      return '<img class="imagen-previa" src="//i.ytimg.com/vi/' + id + '/hqdefault.jpg"><div class="youtube-play"></div>';
+    }
+
+    function labnolIframe() {
+      var iframe = document.createElement("iframe");
+      iframe.setAttribute("src", "//www.youtube.com/embed/" + this.parentNode.dataset.id + "?autoplay=1&autohide=2&border=0&wmode=opaque&enablejsapi=1&controls=0&showinfo=0");
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("id", "youtube-iframe");
+      this.parentNode.replaceChild(iframe, this);
+    }
+  </script>
+</html>

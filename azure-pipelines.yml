@@ -1,0 +1,35 @@
+# Node.js Build Pipeline - Versión estable con Node 16
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  nodeVersion: '16.20.2'  # Versión específica de Node 16 (no requiere openssl-legacy)
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '$(nodeVersion)'
+  displayName: 'Install Node.js 16'
+
+- script: |
+    npm config set legacy-peer-deps true
+    npm ci --legacy-peer-deps --no-audit --no-fund
+  displayName: 'npm install'
+
+- script: |
+    export CI=false
+    export SKIP_PREFLIGHT_CHECK=true
+    export DISABLE_ESLINT_PLUGIN=true
+    export TSC_COMPILE_ON_ERROR=true
+    npm run build -- --legacy-peer-deps
+  displayName: 'npm run build'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: 'build/'
+    artifactName: 'drop'
+    publishLocation: 'Container'
+  displayName: 'Publish artifacts'
